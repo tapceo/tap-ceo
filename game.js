@@ -7,16 +7,16 @@ const LEVELS = [
   { name: "Diamond", at: 100000 }, { name: "Master", at: 1000000 },
 ];
 const CARDS = [
-  { id: "landing", cat: "Product", icon: "🌐", name: "Landing Page", pph: 30, base: 100 },
-  { id: "applaunch", cat: "Product", icon: "📱", name: "App Launch", pph: 120, base: 500 },
-  { id: "premium", cat: "Product", icon: "⭐", name: "Premium Plan", pph: 500, base: 2500 },
-  { id: "social", cat: "Marketing", icon: "📣", name: "Social Posts", pph: 50, base: 150 },
-  { id: "ads", cat: "Marketing", icon: "🎯", name: "Ads Campaign", pph: 200, base: 900 },
-  { id: "influencer", cat: "Marketing", icon: "🤝", name: "Influencer Deal", pph: 800, base: 4000 },
-  { id: "designer", cat: "Team", icon: "🎨", name: "Hire Designer", pph: 80, base: 300 },
-  { id: "developer", cat: "Team", icon: "💻", name: "Hire Developer", pph: 300, base: 1500 },
-  { id: "office", cat: "Specials", icon: "🏢", name: "Office Upgrade", pph: 1000, base: 6000 },
-  { id: "investor", cat: "Specials", icon: "💼", name: "Investor Pitch", pph: 2500, base: 15000 },
+  { id: "landing", cat: "Product", icon: "🌐", name: "Make a Website", desc: "Your company goes online", pph: 30, base: 100 },
+  { id: "applaunch", cat: "Product", icon: "📱", name: "Launch Mobile App", desc: "Customers use your app", pph: 120, base: 500 },
+  { id: "premium", cat: "Product", icon: "⭐", name: "VIP Plan", desc: "Rich customers pay more", pph: 500, base: 2500 },
+  { id: "social", cat: "Marketing", icon: "📣", name: "Social Media Posts", desc: "More people see your company", pph: 50, base: 150 },
+  { id: "ads", cat: "Marketing", icon: "🎯", name: "Run Ads", desc: "Ads bring new customers", pph: 200, base: 900 },
+  { id: "influencer", cat: "Marketing", icon: "🤝", name: "Influencer Promo", desc: "A famous person promotes you", pph: 800, base: 4000 },
+  { id: "designer", cat: "Team", icon: "🎨", name: "Designer", desc: "Makes your company look great", pph: 80, base: 300 },
+  { id: "developer", cat: "Team", icon: "💻", name: "Developer", desc: "Builds your product faster", pph: 300, base: 1500 },
+  { id: "office", cat: "Specials", icon: "🏢", name: "Big Office", desc: "Bigger office, bigger business", pph: 1000, base: 6000 },
+  { id: "investor", cat: "Specials", icon: "💼", name: "Meet an Investor", desc: "Investor puts money in", pph: 2500, base: 15000 },
 ];
 const CIPHER_WORDS = ["PROFIT", "CEO", "STARTUP", "GROWTH", "MARKET", "BRAND", "SALES", "TEAM", "VISION", "EMPIRE"];
 const STREAK_REWARDS = [100, 200, 300, 500, 750, 1000, 2000];
@@ -52,7 +52,7 @@ const cipherWord = () => CIPHER_WORDS[daySeed() % CIPHER_WORDS.length];
 
 function applyOffline() {
   const awaySec = Math.min((Date.now() - s.lastSeen) / 1000, 3 * 3600);
-  if (awaySec > 60 && perHour() > 0) { const gain = Math.floor(perHour() * awaySec / 3600); if (gain > 0) { earn(gain); setTimeout(() => alert("While you were away your startup earned " + fmt(gain) + " coins 🦁"), 300); } }
+  if (awaySec > 60 && perHour() > 0) { const gain = Math.floor(perHour() * Math.min(awaySec, 10800) / 3600); if (gain > 0) { earn(gain); setTimeout(() => alert("While you were away your startup earned " + fmt(gain) + " coins 🦁"), 300); } }
   s.energy = Math.min(maxEnergy(), s.energy + Math.floor(awaySec / 2));
 }
 
@@ -167,3 +167,11 @@ if (window.Telegram && Telegram.WebApp) {
   // NOTE: initDataUnsafe is display-only. Server must validate initData (HMAC) before trusting identity/balances.
 }
 applyOffline(); save(); render();
+
+// How to play guide: show once for new players, reopen with ? button
+const guideEl = document.getElementById("guide");
+const showGuide = () => { guideEl.classList.add("open"); };
+const hideGuide = () => { guideEl.classList.remove("open"); try { localStorage.setItem("tapceo_guide_seen", "1"); } catch (e) {} };
+document.getElementById("guideClose").addEventListener("click", hideGuide);
+document.getElementById("helpBtn").addEventListener("click", showGuide);
+try { if (!localStorage.getItem("tapceo_guide_seen")) showGuide(); } catch (e) {}
