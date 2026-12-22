@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Tap CEO</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div>
+      <h1>🦁 Tap CEO</h1>
+      <p id="greeting" class="muted">Tap. Upgrade. Grow profit per hour.</p>
+    </div>
+    <div class="level-badge" id="levelBadge">Bronze</div>
+  </header>
+
+  <section class="stats">
+    <div class="stat"><span>Earn / tap</span><strong id="perTap">+1</strong></div>
+    <div class="stat"><span>Coins</span><strong id="coins">0</strong></div>
+    <div class="stat"><span>Profit / hour</span><strong id="perHour">0</strong></div>
+  </section>
+  <p class="muted small center" id="levelProgress">Bronze → Silver at 1,000 total coins</p>
+  <div class="bar"><div id="levelBar" class="bar-fill gold"></div></div>
+
+  <!-- TAP TAB -->
+  <section id="tab-tap" class="tab active">
+    <div class="tap-zone">
+      <button id="tapBtn" class="tap-btn" aria-label="Tap the CEO"><img src="ceo.png" alt="Tap CEO lion" draggable="false"></button>
+      <div id="floaters" class="floaters"></div>
+    </div>
+    <div class="energy">
+      <div class="energy-head"><span>⚡ Energy</span><span id="energyText">100 / 100</span></div>
+      <div class="bar"><div id="energyBar" class="bar-fill"></div></div>
+      <p class="muted small">Energy refills 1 every 2 seconds. Profit keeps earning while you are away (max 3 hours).</p>
+    </div>
+    <div class="boosts">
+      <button id="boostEnergy" class="boost">⚡ Full Energy (<span id="boostEnergyLeft">3</span>)</button>
+      <button id="boostTap" class="boost">🚀 2x Tap 30s (<span id="boostTapLeft">1</span>)</button>
+    </div>
+    <div class="panel">
+      <h2>Tap upgrades</h2>
+      <div class="row"><div><strong>💪 Strong Tap</strong><p class="muted small">+1 per tap · Lv <span id="lvTap">0</span></p></div><button class="buy" data-upgrade="tap">Buy · <span id="costTap">50</span></button></div>
+      <div class="row"><div><strong>🔋 Energy Tank</strong><p class="muted small">+50 max energy · Lv <span id="lvEnergy">0</span></p></div><button class="buy" data-upgrade="energy">Buy · <span id="costEnergy">75</span></button></div>
+    </div>
+  </section>
+
+  <!-- CARDS TAB -->
+  <section id="tab-cards" class="tab">
+    <div class="panel combo">
+      <h2>🎯 Daily Combo</h2>
+      <p class="muted small">Upgrade today's 3 cards to win <strong>5,000 coins</strong>.</p>
+      <div id="comboCards" class="combo-cards"></div>
+      <button id="comboClaim" class="claim" disabled>Claim 5,000</button>
+    </div>
+    <div id="cardList"></div>
+  </section>
+
+  <!-- EARN TAB -->
+  <section id="tab-earn" class="tab">
+    <div class="panel">
+      <h2>🎁 Daily streak</h2>
+      <p class="muted small" id="streakText">Day 1 reward: 100 coins</p>
+      <button id="dailyBtn" class="claim">Claim daily reward</button>
+    </div>
+    <div class="panel">
+      <h2>🔐 Daily Cipher</h2>
+      <p class="muted small" id="cipherHint">Guess today's CEO word.</p>
+      <div class="cipher-row"><input id="cipherInput" placeholder="Type the word" maxlength="12"><button id="cipherBtn" class="claim small-btn">Check</button></div>
+      <p class="muted small" id="cipherMsg"></p>
+    </div>
+    <div class="panel">
+      <h2>📋 Tasks</h2>
+      <div id="taskList"></div>
+    </div>
+  </section>
+
+  <!-- FRIENDS TAB -->
+  <section id="tab-friends" class="tab">
+    <div class="panel">
+      <h2>👥 Invite friends</h2>
+      <p class="muted small">Your friend gets <strong>500 coins</strong> to start. When your friend reaches <strong>Silver</strong>, you get <strong>1,000 coins</strong> + 10% of their earnings for 7 days.</p>
+      <div class="cipher-row"><input id="refLink" readonly><button id="copyRef" class="claim small-btn">Copy</button></div>
+      <p class="muted small" id="copyMsg"></p>
+    </div>
+    <div class="panel">
+      <h2>🏆 Friend leaderboard</h2>
+      <div class="row"><div><strong>You</strong><p class="muted small" id="lbYou">0 total coins</p></div><span class="rank">#1</span></div>
+      <p class="muted small">Invite friends to fill this board. Weekly leagues arrive in the next update.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p class="muted small">Coins are in-game only. No token, no cash-out, no earning promises.</p>
+    <button id="resetBtn" class="reset">Reset progress</button>
+  </footer>
+
+  <nav class="tabbar">
+    <button data-tab="tap" class="active">🦁<span>Tap</span></button>
+    <button data-tab="cards">🃏<span>Cards</span></button>
+    <button data-tab="earn">💰<span>Earn</span></button>
+    <button data-tab="friends">👥<span>Friends</span></button>
+  </nav>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
